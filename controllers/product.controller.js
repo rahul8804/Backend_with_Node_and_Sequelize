@@ -16,7 +16,7 @@ exports.createProduct = async (req, res) => {
 exports.getAllProducts = async (req, res) => {
   try {
     const { page = 1, limit = 10, categoryId, search, minPrice, maxPrice, sort } = req.query;
-    const offset = (page - 1) * limit;
+    const offset = (page - 1) * limit; 
 
     const where = { isActive: true };
 
@@ -30,6 +30,14 @@ exports.getAllProducts = async (req, res) => {
     if (minPrice) where.price = { ...where.price, [Op.gte]: minPrice };
     if (maxPrice) where.price = { ...where.price, [Op.lte]: maxPrice };
 
+//     console.log(where);
+//     {
+//   isActive: true,
+//   categoryId: '1',
+//   price: { [Symbol(gte)]: '100', [Symbol(lte)]: '1000' },
+//   [Symbol(or)]: [ { name: [Object] }, { description: [Object] } ]
+// }
+
     let order = [['createdAt', 'DESC']];
     if (sort === 'price_asc') order = [['price', 'ASC']];
     if (sort === 'price_desc') order = [['price', 'DESC']];
@@ -41,6 +49,7 @@ exports.getAllProducts = async (req, res) => {
       offset: parseInt(offset),
       order,
       include: [{ model: Category, attributes: ['name', 'slug'] }]
+      // The include option in Sequelize is used to join related models (tables) and fetch associated data in the same query — similar to doing a JOIN in SQL.
     });
 
     res.json({

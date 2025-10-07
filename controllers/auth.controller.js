@@ -48,7 +48,12 @@ exports.login = async (req, res) => {
     const token = jwt.sign({ id: user.id, role: user.role }, config.secret, {
       expiresIn: config.jwtExpiration
     });
-
+// Set access token in HTTP-Only cookies
+// res.cookie('accessToken', token, {
+//   httpOnly: true,
+//   secure: process.env.NODE_ENV === 'production',
+//   maxAge: config.jwtExpiration * 1000
+// });
     res.json({
       id: user.id,
       username: user.username,
